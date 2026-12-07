@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14213a"/>
+      <stop offset="1" stop-color="#0a0f1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="660" rx="18" fill="url(#bg)"/>
+
+  <!-- top bar -->
+  <text x="32" y="50" fill="#fff" font-size="30" font-weight="600">12:57<tspan font-size="14" dx="4">PM</tspan></text>
+  <text x="32" y="76" fill="#b8c0d0" font-size="14">Monday, 7 December · <tspan fill="#d9b46a">27 Jumada al-Thani 1448</tspan></text>
+  <g font-size="12" fill="#8d96a8">
+    <text x="470" y="40">Fajr</text><text x="470" y="60" font-size="15">3:53 AM</text>
+    <text x="560" y="40">Dhuhr</text><text x="560" y="60" font-size="15">12:49 PM</text>
+    <rect x="642" y="24" width="88" height="54" rx="9" fill="#ffffff" fill-opacity="0.12"/>
+    <text x="652" y="40" fill="#d9b46a">Asr</text><text x="652" y="60" font-size="15" fill="#d9b46a" font-weight="600">4:34 PM</text>
+    <text x="652" y="73" font-size="10" fill="#d9b46a">in 3h 37m</text>
+    <text x="745" y="40" fill="#dfe4ee">Maghrib</text><text x="745" y="60" font-size="15" fill="#dfe4ee">7:59 PM</text>
+    <text x="840" y="40" fill="#dfe4ee">Isha</text><text x="840" y="60" font-size="15" fill="#dfe4ee">9:36 PM</text>
+  </g>
+
+  <!-- hero -->
+  <rect x="32" y="98" width="896" height="80" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="50" y="132" fill="#fff" font-size="20" font-weight="600">Selected item</text>
+  <text x="50" y="156" fill="#b8c0d0" font-size="13">Title, details and backdrop of whatever has focus</text>
+
+  <!-- rows -->
+  <g font-size="14">
+    <!-- Quran -->
+    <text x="32" y="210" fill="#fff" font-weight="600">Quran <tspan fill="#d9b46a" font-weight="400">· optional</tspan></text>
+    <circle cx="62" cy="246" r="26" fill="#c98a45"/><circle cx="124" cy="246" r="26" fill="#2a3a8a"/>
+    <circle cx="186" cy="246" r="26" fill="#3a4458"/><circle cx="248" cy="246" r="26" fill="#3a4458"/><circle cx="310" cy="246" r="26" fill="#3a4458"/>
+    <text x="350" y="242" fill="#8d96a8" font-size="12">Morning or evening adhkar first,</text>
+    <text x="350" y="258" fill="#8d96a8" font-size="12">then your reciters</text>
+
+    <!-- Library -->
+    <text x="32" y="306" fill="#fff" font-weight="600">Library</text>
+    <rect x="32" y="316" width="140" height="58" rx="8" fill="#2b3650"/><rect x="182" y="316" width="140" height="58" rx="8" fill="#2b3650"/><rect x="332" y="316" width="140" height="58" rx="8" fill="#2b3650"/>
+    <text x="92" y="306" fill="#8d96a8" font-size="12">Movies, Shows, Music… with their newest covers</text>
+
+    <!-- Continue watching -->
+    <text x="32" y="402" fill="#fff" font-weight="600">Continue watching · Next up</text>
+    <g fill="#2b3650">
+      <rect x="32" y="412" width="104" height="58" rx="6"/><rect x="146" y="412" width="104" height="58" rx="6"/><rect x="260" y="412" width="104" height="58" rx="6"/><rect x="374" y="412" width="104" height="58" rx="6"/>
+    </g>
+    <g fill="#d9b46a"><rect x="32" y="466" width="70" height="4"/><rect x="146" y="466" width="30" height="4"/><rect x="260" y="466" width="88" height="4"/></g>
+
+    <!-- Recently added -->
+    <text x="32" y="498" fill="#fff" font-weight="600">Recently added · Something new tonight</text>
+    <g fill="#2b3650">
+      <rect x="32" y="508" width="44" height="64" rx="5"/><rect x="84" y="508" width="44" height="64" rx="5"/><rect x="136" y="508" width="44" height="64" rx="5"/><rect x="188" y="508" width="44" height="64" rx="5"/><rect x="240" y="508" width="44" height="64" rx="5"/><rect x="292" y="508" width="44" height="64" rx="5"/>
+    </g>
+
+    <!-- Live TV + Apps -->
+    <text x="32" y="600" fill="#fff" font-weight="600">Live TV · Apps</text>
+    <g fill="#2b3650"><rect x="32" y="610" width="76" height="34" rx="6"/><rect x="116" y="610" width="76" height="34" rx="6"/><rect x="200" y="610" width="76" height="34" rx="6"/><rect x="284" y="610" width="76" height="34" rx="6"/><rect x="368" y="610" width="76" height="34" rx="6"/></g>
+  </g>
+
+  <!-- callouts -->
+  <g font-size="12" fill="#d9b46a">
+    <path d="M700 84 L700 112" stroke="#d9b46a" stroke-width="1.2"/>
+    <text x="604" y="126">Next prayer, with a countdown</text>
+    <rect x="600" y="300" width="328" height="210" rx="12" fill="#000" fill-opacity="0.25" stroke="#d9b46a" stroke-opacity="0.5"/>
+    <text x="620" y="330" font-size="14" font-weight="600">Every row can be switched off</text>
+    <text x="620" y="356" fill="#b8c0d0">☰ Menu  ›  Home screen</text>
+    <text x="620" y="388" fill="#b8c0d0">Rows with nothing in them</text>
+    <text x="620" y="406" fill="#b8c0d0">hide themselves: no Quran</text>
+    <text x="620" y="424" fill="#b8c0d0">recordings, no Quran row.</text>
+    <text x="620" y="456" fill="#b8c0d0">No Jellyfin at all? You get</text>
+    <text x="620" y="474" fill="#b8c0d0">prayer times, the adhan</text>
+    <text x="620" y="492" fill="#b8c0d0">and your apps.</text>
+  </g>
+</svg>

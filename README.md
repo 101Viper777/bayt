@@ -2,6 +2,8 @@
 
 **A calm home screen for Fire TV, made for Muslim households.**
 
+![Bayt on a Fire TV: the clock, Gregorian and Hijri dates, the day's prayer times with Asr highlighted, the morning adhkar, Quran reciters and the Library row](docs/home.jpg)
+
 Bayt (بيت, "home") replaces Amazon's ad-filled home screen with one built around the day: the prayer
 times across the top, a short adhan at each prayer, your own Jellyfin library, and your apps. It is free
 and open source: install it from a computer once, then set everything up with the remote.
@@ -51,6 +53,10 @@ Hijri date can be changed or turned off from the remote. Everything can be undon
 - [Credits and licence](#credits-and-licence)
 
 ## Features
+
+The whole home screen, top to bottom:
+
+![Layout of the Bayt home screen: top bar with clock and prayer times, then the selected item, Quran, Library, Continue watching and Next up, Recently added, Live TV and Apps rows](docs/layout.svg)
 
 | | |
 |---|---|
@@ -140,6 +146,8 @@ sign-in.
 - search for your city or suburb;
 - let Bayt look up your internet connection's city;
 - type latitude and longitude.
+
+<p align="center"><img src="docs/location.jpg" width="720" alt="The location screen: a city search box, a button to use the internet connection's location, and latitude and longitude fields"></p>
 
 ## Settings
 
