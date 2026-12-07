@@ -54,10 +54,6 @@ Hijri date can be changed or turned off from the remote. Everything can be undon
 
 ## Features
 
-The whole home screen, top to bottom:
-
-![Layout of the Bayt home screen: top bar with clock and prayer times, then the selected item, Quran, Library, Continue watching and Next up, Recently added, Live TV and Apps rows](docs/layout.svg)
-
 | | |
 |---|---|
 | 🕌 **Prayer times** | The five prayers across the top, with the next one highlighted and a countdown. Worked out on the stick for your location, using your mosque's method. Adjustable to the minute. |
@@ -305,7 +301,7 @@ top; in "after" it has Bayt and the debloat.
 |---|---:|---:|
 | Free memory (`MemAvailable`) | 386 MB | **571 MB** (+185 MB, about 50% more) |
 | Swap in use | 733 of 800 MB | **377 MB** (about half) |
-| Amazon packages switched off | 0 | **62** (the other 12 are protected by Fire OS) |
+| Amazon packages switched off | 0 | **62** of 74 (Fire OS protects 11; see below) |
 | Ads, sponsored rows, autoplay previews | yes | **none** |
 | Screen fingerprinting and usage uploads | on | **off** |
 
@@ -346,6 +342,10 @@ Appstore (apps check their licence through it), HDMI-CEC, settings and setup.
 >
 > The list was put together for a Fire TV Stick 4K (2nd gen). On other models, packages that aren't
 > there are skipped.
+
+Fire OS refuses to disable a few protected packages (`apply.sh` reports them as "refused"), and it
+can turn a disabled app back on by itself: on our stick Amazon Photos came back a day later. Run
+`apply.sh` again after a Fire OS update or if you notice one running.
 
 Nothing is deleted. Packages are disabled (`pm disable-user`), and `undo.sh` turns every one back on:
 
