@@ -2,14 +2,35 @@
 
 **A calm home screen for Fire TV, made for Muslim households.**
 
-Bayt (بيت, "home") replaces Amazon's home screen with a simpler one:
+Bayt (بيت, "home") replaces Amazon's ad-filled home screen with one built around the day: the prayer
+times across the top, a short adhan at each prayer, your own Jellyfin library, and your apps. It is free
+and open source: install it from a computer once, then set everything up with the remote.
 
-- the day's prayer times across the top;
-- a short adhan over whatever is playing at each prayer time;
-- your own Jellyfin library;
-- your apps.
+## Why Bayt
 
-There are no ads, no sponsored rows, and no account other than your own Jellyfin.
+🕌 **The adhan comes to you.** At each prayer time a banner slides over whatever is playing, video
+pauses, and a 12-second adhan plays before the show carries on. Prayer times are worked out on the stick
+for your city with your mosque's method, and each one can be nudged to the minute.
+
+🚫 **Your TV, not Amazon's shop window.** No ads, no sponsored rows, no autoplaying trailers, and no
+account other than your own Jellyfin.
+
+⚡ **A faster, quieter stick.** An optional clean-up switches off the Amazon services that run in the
+background, including one that recognises what is on your screen. On our Fire TV Stick 4K:
+
+| | Before | After Bayt and the clean-up |
+|---|---:|---:|
+| Free memory | 386 MB | **571 MB** (+185 MB) |
+| Swap in use | 733 MB | **377 MB** (about half) |
+| Ads and tracking services | running | **off** |
+
+([How it was measured, and what gets switched off](#optional-a-lighter-quieter-fire-tv).)
+
+🔒 **Private.** Prayer times need no internet. Bayt has no analytics and talks only to your own Jellyfin
+server, plus a city search if you use one ([details](#privacy)).
+
+🎛️ **Yours to shape.** Every row, the adhan for each prayer, the clock, the calculation method and the
+Hijri date can be changed or turned off from the remote. Everything can be undone, back to Amazon's home.
 
 ## Contents
 
@@ -24,7 +45,7 @@ There are no ads, no sponsored rows, and no account other than your own Jellyfin
 - [Quran and Adhkar (optional)](#quran-and-adhkar-optional)
 - [Troubleshooting](#troubleshooting)
 - [How it works on Fire TV](#how-it-works-on-fire-tv)
-- [Optional: remove Amazon's ads and tracking](#optional-remove-amazons-ads-and-tracking)
+- [Optional: a lighter, quieter Fire TV](#optional-a-lighter-quieter-fire-tv)
 - [Build from source](#build-from-source)
 - [Privacy](#privacy)
 - [Credits and licence](#credits-and-licence)
@@ -40,6 +61,7 @@ There are no ads, no sponsored rows, and no account other than your own Jellyfin
 | 📖 **Quran and Adhkar** | *Optional, needs your own recordings in Jellyfin.* Reciters, plus the morning or evening adhkar depending on the time of day. |
 | 📱 **Apps** | Every installed app, and Fire TV settings, one row away. |
 | 🏠 **Home button** | Home opens Bayt instead of Amazon's screen. Waking the stick lands on Bayt and switches the TV to it. |
+| 🧹 **Lighter stick** | *Optional.* Switch off Amazon's ads, tracking and background services: on our stick, about 185 MB more free memory. See [before and after](#before-and-after). |
 | ⚙️ **Settings** | Everything above can be changed or turned off with the remote. |
 
 ## What you need
@@ -259,24 +281,68 @@ A few more behaviours:
 An Amazon update could change any of this. If it does, `./undo.sh` always returns you to Amazon's home
 screen.
 
-## Optional: remove Amazon's ads and tracking
+## Optional: a lighter, quieter Fire TV
 
-`debloat/` disables about 70 Amazon packages and switches on privacy settings ("limit ad tracking",
-usage-data upload off). Packages are disabled, never deleted, and `debloat/undo.sh` turns them all back
-on.
+A Fire TV runs dozens of Amazon services you never see: an ad service, autoplaying previews, shopping,
+watch-time tracking, a service that **fingerprints what is on your screen** (`com.amazon.tv.acr`), log
+and crash uploads, Alexa, and more. They all sit in the stick's 1.7 GB of RAM. `debloat/` switches them
+off, which leaves more memory for the app you are actually watching.
 
-> ⚠️ **Read `debloat/packages.txt` first and delete the lines for anything you use.** Besides ads,
-> promos, shopping and telemetry, the list also turns off:
->
-> - Prime Video, Amazon Music, Amazon Photos and the Silk browser
-> - screen mirroring
-> - Alexa calling, multi-room audio and smart-home features
-> - Amazon's forced updates
->
-> It was put together for a Fire TV Stick 4K (2nd gen).
+### Before and after
+
+Measured on our Fire TV Stick 4K (2nd gen). In "before" the stick had Amazon's home with Projectivy on
+top; in "after" it has Bayt and the debloat.
+
+| | Before | After |
+|---|---:|---:|
+| Free memory (`MemAvailable`) | 386 MB | **571 MB** (+185 MB, about 50% more) |
+| Swap in use | 733 of 800 MB | **377 MB** (about half) |
+| Amazon packages switched off | 0 | **62** (the other 12 are protected by Fire OS) |
+| Ads, sponsored rows, autoplay previews | yes | **none** |
+| Screen fingerprinting and usage uploads | on | **off** |
+
+This is one stick, not a lab test. "Before" was 13 days after a restart and "after" a few hours after
+one, so expect your numbers to differ. To see your own before and after, run this before `apply.sh` and
+again a day later:
 
 ```sh
-STICK_ADB=192.168.1.50:5555 debloat/apply.sh --dry-run   # show what it would do
+adb shell "grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo"
+```
+
+### What gets switched off
+
+The 74 packages in [`debloat/packages.txt`](debloat/packages.txt), in groups:
+
+| Group | Examples |
+|---|---|
+| Ads, promos, shopping | ads service, advertising ID, sponsored rows, sneak-peek previews, Live Shopping, upgrade promos |
+| Tracking and telemetry | screen content recognition (ACR), watch-time tracking, log and crash uploads, Wi-Fi password backup to Amazon |
+| Extras and stubs | demo mode, game hub, Luna stub, tutorials, help videos, Mayday |
+| Alexa | the whole voice assistant, calling, multi-room audio, smart home |
+| Amazon apps | Prime Video, Amazon Music, Amazon Photos, Silk browser, Live TV guide, Ambient TV |
+| Casting | built-in screen mirroring and Amazon's fling receiver |
+| Updates | the forced-update nag |
+
+It also turns on "limit ad tracking", turns off usage-data uploads and featured-video autoplay, and sets
+animations to half speed so menus feel snappier ([`debloat/settings.txt`](debloat/settings.txt)).
+
+Kept on purpose: Amazon's own launcher (Fire OS needs it to boot), the remote and Bluetooth, the
+Appstore (apps check their licence through it), HDMI-CEC, settings and setup.
+
+> ⚠️ **Read `debloat/packages.txt` first and delete the lines for anything you use.** In particular:
+>
+> - **Alexa stops working**, including the voice button on the remote.
+> - **Prime Video, Amazon Music, Amazon Photos and Silk** are switched off.
+> - **Amazon Kids profiles** and **screen mirroring** are switched off.
+> - Amazon's **forced updates** stop nagging. Install updates yourself now and then from Settings.
+>
+> The list was put together for a Fire TV Stick 4K (2nd gen). On other models, packages that aren't
+> there are skipped.
+
+Nothing is deleted. Packages are disabled (`pm disable-user`), and `undo.sh` turns every one back on:
+
+```sh
+STICK_ADB=192.168.1.50:5555 debloat/apply.sh --dry-run   # show what it would do, change nothing
 STICK_ADB=192.168.1.50:5555 debloat/apply.sh
 STICK_ADB=192.168.1.50:5555 debloat/undo.sh              # turn everything back on
 ```
