@@ -1,100 +1,143 @@
 # Bayt
 
-**A calm home screen for Fire TV, made for Muslim households that use Jellyfin.**
+**A calm home screen for Fire TV, made for Muslim households.**
 
-Bayt (بيت, "home") replaces Amazon's home screen with one that puts your own library first, shows
-the day's prayer times, and plays a short adhan over whatever is on at each prayer time. There are no
-ads, no sponsored rows and no account other than your own Jellyfin.
+Bayt (بيت, "home") replaces Amazon's home screen with a simpler one:
 
-- **Prayer times** across the top, computed on the stick for your location, with the method your mosque
-  uses, the Asr rule, and minute-by-minute adjustments.
-- **Adhan banner**: at each prayer time a banner slides over whatever is playing, video pauses, a short
-  adhan (the opening takbirs, 12 seconds) plays, and the video carries on. It can be switched on or off
-  for each prayer, or set to banner only.
-- **Quran and Adhkar row**: the reciters in your Jellyfin Quran libraries, and the morning or evening
-  adhkar depending on the time of day. Recitations play in Bayt's own player and remember where you
-  stopped.
-- **Your Jellyfin library**: libraries, Continue watching, Next up, Recently added, a few unwatched
-  picks, and Live TV, which plays straight away in Bayt.
-- **Your apps**, and Fire TV settings, one row away.
-- **Home button**: Home opens Bayt instead of Amazon's screen. Waking the stick lands on Bayt and asks
-  the TV to switch to it (HDMI-CEC).
-- **Gregorian and Hijri dates**, and a 12- or 24-hour clock.
+- the day's prayer times across the top;
+- a short adhan over whatever is playing at each prayer time;
+- your own Jellyfin library;
+- your apps.
 
-Everything above can be turned off in **Settings** (the ☰ Menu button on the remote).
+There are no ads, no sponsored rows, and no account other than your own Jellyfin.
 
-> Built and used daily on a Fire TV Stick 4K (2nd gen, Fire OS 8.1). Other Fire OS 7/8 devices (Fire TV
-> Stick, 4K Max, Lite, Cube) should work. Fire TV devices on **Vega OS** (such as the Fire TV Stick 4K
-> Select) can't install Android apps, so Bayt can't run on them.
+## Contents
 
-## Install
+- [Features](#features)
+- [What you need](#what-you-need)
+- [Quick start](#quick-start)
+- [Installing, step by step](#installing-step-by-step)
+- [First start](#first-start)
+- [Settings](#settings)
+- [Prayer times](#prayer-times)
+- [The adhan](#the-adhan)
+- [Quran and Adhkar (optional)](#quran-and-adhkar-optional)
+- [Troubleshooting](#troubleshooting)
+- [How it works on Fire TV](#how-it-works-on-fire-tv)
+- [Optional: remove Amazon's ads and tracking](#optional-remove-amazons-ads-and-tracking)
+- [Build from source](#build-from-source)
+- [Privacy](#privacy)
+- [Credits and licence](#credits-and-licence)
 
-You need the Fire TV and a computer on the same network, once. The computer needs `adb` (Android's
-[platform-tools](https://developer.android.com/tools/releases/platform-tools)) and a bash shell
-(macOS, Linux, or Git Bash/WSL on Windows).
+## Features
 
-1. **On the Fire TV**, turn on developer options: *Settings › My Fire TV › About*, then press OK on the
-   device name 7 times. Then *Settings › My Fire TV › Developer options › ADB debugging* → **On**.
-2. Note the Fire TV's IP address: *Settings › My Fire TV › About › Network*.
-3. **On the computer**, download `bayt.apk` and the source zip from the
-   [latest release](../../releases/latest), unzip, put `bayt.apk` in the folder, and run:
+| | |
+|---|---|
+| 🕌 **Prayer times** | The five prayers across the top, with the next one highlighted and a countdown. Worked out on the stick for your location, using your mosque's method. Adjustable to the minute. |
+| 🔔 **Adhan banner** | At each prayer time a banner slides over whatever is playing and video pauses. A 12-second adhan (the opening takbirs) plays, then the video carries on. It can be set per prayer, or to banner only. |
+| 📅 **Dates** | Gregorian and Hijri dates, and a 12- or 24-hour clock. |
+| 🎬 **Jellyfin** | Your libraries, Continue watching, Next up, Recently added, and a few unwatched picks. Live TV plays straight away in Bayt. |
+| 📖 **Quran and Adhkar** | *Optional, needs your own recordings in Jellyfin.* Reciters, plus the morning or evening adhkar depending on the time of day. |
+| 📱 **Apps** | Every installed app, and Fire TV settings, one row away. |
+| 🏠 **Home button** | Home opens Bayt instead of Amazon's screen. Waking the stick lands on Bayt and switches the TV to it. |
+| ⚙️ **Settings** | Everything above can be changed or turned off with the remote. |
+
+## What you need
+
+- **A Fire TV running Fire OS 7 or 8.** Built and used daily on a Fire TV Stick 4K (2nd gen). The Fire
+  TV Stick, 4K Max, Lite and Cube should work too.
+  - Not supported: models running **Vega OS**, such as the Fire TV Stick 4K Select. They can't install
+    Android apps.
+- **A computer, once, for installing.** It needs [adb](https://developer.android.com/tools/releases/platform-tools)
+  and a bash shell (macOS, Linux, or Git Bash/WSL on Windows).
+- **A Jellyfin server.** This is optional: without one, Bayt is a home screen with prayer times, the
+  adhan and your apps.
+
+## Quick start
+
+1. On the Fire TV, turn on **ADB debugging** (see [step 1 below](#installing-step-by-step)).
+2. Download `bayt.apk` and the source zip from the [latest release](../../releases/latest). Unzip, put
+   `bayt.apk` in the folder, and run:
    ```sh
-   ./install.sh 192.168.1.50      # your Fire TV's address
+   ./install.sh 192.168.1.50      # your Fire TV's IP address
    ```
-   The first time, the TV asks whether to allow the computer: choose **Allow**.
+3. On the TV, follow the three setup screens: connect to Jellyfin, sign in, set your location.
 
-`install.sh` installs Bayt and turns on its accessibility service, which is how Bayt takes the Home
-button and shows the adhan banner (Fire OS gives apps no other way). It also lets Bayt's Home alarms
-fire at once instead of after Android's usual 5-second wait. Your other accessibility services are
-kept.
+## Installing, step by step
 
-**Updating:** run `./install.sh` again with the new `bayt.apk`. Fire OS switches the accessibility
-service off whenever an app is updated, and the script switches it back on.
+1. **Turn on developer options on the Fire TV.**
+   - Go to *Settings › My Fire TV › About* and press OK on the device name 7 times.
+   - Then go to *Settings › My Fire TV › Developer options › ADB debugging* and turn it **On**.
+2. **Find the Fire TV's IP address** under *Settings › My Fire TV › About › Network*.
+3. **On the computer**, run `./install.sh <IP address>` from the unzipped folder. The first time, the TV
+   asks whether to allow the computer: choose **Allow**.
 
-**Undo:** `./undo.sh 192.168.1.50` hands the Home button back to Amazon. Then
-`adb uninstall app.bayt` removes Bayt.
+`install.sh` does three things:
 
-> Never run `adb shell am force-stop app.bayt`. Fire OS then turns Bayt's accessibility service off;
+- installs Bayt;
+- turns on Bayt's accessibility service. Fire OS gives apps no other way to take the Home button or
+  show the adhan over other apps;
+- lets Bayt's Home alarms fire at once instead of after Android's usual 5-second wait.
+
+Your other accessibility services are kept.
+
+| To… | Run |
+|---|---|
+| **Update** | `./install.sh <IP>` again with the new `bayt.apk`. Fire OS switches the accessibility service off whenever an app is updated; the script switches it back on. |
+| **Give Home back to Amazon** | `./undo.sh <IP>` |
+| **Remove Bayt** | `./undo.sh <IP>`, then `adb uninstall app.bayt` |
+
+> ⚠️ Never run `adb shell am force-stop app.bayt`: Fire OS then turns Bayt's accessibility service off.
 > `./install.sh` turns it back on.
 
 ## First start
 
 Bayt walks you through three screens. Each can be skipped and changed later in Settings.
 
-1. **Connect to Jellyfin.** Servers on your network are found by themselves (Jellyfin's discovery on
-   UDP port 7359; a server in Docker only answers if that port is published). Otherwise type the
-   address you use in a browser, such as `192.168.1.20:8096` or `https://jellyfin.example.com`. Or
-   choose **Use Bayt without Jellyfin** for a home screen with prayer times and your apps only.
-2. **Sign in.** Either:
-   - **Quick Connect** (if your server has it on, under *Dashboard › General*): the TV shows a
-     6-digit code. On your phone, open Jellyfin, go to your profile › **Quick Connect**, and enter it.
-   - **Username and password**, typed with the remote.
+**1. Connect to Jellyfin.**
 
-   Bayt keeps only the session token Jellyfin returns. It never stores your password, and it sends it
-   to nobody but your server. To switch account, go to *Settings › Account*. Films and episodes open in
-   the Jellyfin app (from the Amazon Appstore), which has its own sign-in.
-3. **Your location**, for prayer times. Choose one:
-   - search for your city or suburb;
-   - let Bayt look up your internet connection's city;
-   - type latitude and longitude.
+- Servers on your network appear by themselves. (They're found with Jellyfin's discovery on UDP port
+  7359; a server in Docker only answers if that port is published.)
+- Otherwise, type the address you open Jellyfin with in a browser, such as `192.168.1.20:8096` or
+  `https://jellyfin.example.com`.
+- No server? Choose **Use Bayt without Jellyfin**.
+
+**2. Sign in.** Choose one:
+
+- **Quick Connect.** The TV shows a 6-digit code. On your phone, open Jellyfin, go to your profile ›
+  **Quick Connect**, and enter the code. The server needs Quick Connect switched on (*Dashboard ›
+  General*).
+- **Username and password**, typed with the remote.
+
+Bayt keeps only the session token Jellyfin gives it. Your password is never stored, and it goes only to
+your server. Films and episodes open in the Jellyfin app (from the Amazon Appstore), which has its own
+sign-in.
+
+**3. Your location**, for prayer times. Choose one:
+
+- search for your city or suburb;
+- let Bayt look up your internet connection's city;
+- type latitude and longitude.
 
 ## Settings
 
-Open them with the **☰ Menu** button on the home screen, or the **Bayt settings** tile in the Apps row.
-Left and Right change a choice, and OK switches it.
+Open Settings with the **☰ Menu** button on the home screen, or the **Bayt settings** tile in the Apps
+row. On a row, **Left/Right** change a choice and **OK** switches it.
 
 | Section | What you can change |
 |---|---|
-| **Jellyfin** | Server address and account. |
-| **Prayer times** | Location; calculation method; Asr (standard or Hanafi); the far north/south rule; ± minutes for each prayer, to match your mosque's timetable; a ± day Hijri adjustment for local moon sighting; 24-hour clock. A *Today* line shows the result as you change things. |
-| **Adhan** | On/off; short adhan or silent banner; on/off for each of the five prayers; *Try it now*. |
-| **Home screen** | Show or hide each row: prayer times bar, Quran and Adhkar, Library, Continue watching, Next up, Recently added, Something new tonight, Live TV. |
-| **Fire TV** | Home button opens Bayt; waking the stick opens Bayt; close apps while asleep; shortcuts to Fire TV settings and Amazon's home screen. |
+| **Jellyfin** | Server address, account |
+| **Prayer times** | Location, calculation method, Asr (standard or Hanafi), rule for far north/south, ± minutes per prayer, ± days for the Hijri date, 24-hour clock. A *Today* line shows the result as you go. |
+| **Adhan** | On/off, short adhan or silent banner, on/off for each of the five prayers, *Try it now* |
+| **Home screen** | Show or hide each row: prayer times bar, Quran and Adhkar, Library, Continue watching, Next up, Recently added, Something new tonight, Live TV |
+| **Fire TV** | Home button opens Bayt, waking the stick opens Bayt, close apps while asleep, and shortcuts to Fire TV settings and Amazon's home screen |
 
-### Prayer times
+## Prayer times
 
-Times are calculated on the stick by the [Adhan](https://github.com/batoulapps/Adhan) library, the
-same one many prayer apps use. They need no internet once the location is set. The methods offered are:
+Times are calculated on the stick with the [Adhan](https://github.com/batoulapps/Adhan) library, the
+same one many prayer apps use. Once the location is set, no internet is needed.
+
+**Methods:**
 
 - Muslim World League
 - ISNA (North America)
@@ -107,45 +150,87 @@ same one many prayer apps use. They need no internet once the location is set. T
 - Singapore/Malaysia/Indonesia
 - Moonsighting Committee
 
-When you pick a city, Bayt chooses the method most mosques in that country follow: ISNA in the US and
-Canada, Umm al-Qura in Saudi Arabia, Karachi in Pakistan and India, and so on, with Muslim World League
-everywhere else. It only does this if you haven't chosen a method yourself. Compare the *Today* line
-with your mosque's timetable and adjust minutes if needed.
+**Automatic choice:** when you pick a city, Bayt sets the method most mosques in that country use,
+unless you have already chosen one yourself.
 
-### The adhan
+| Country | Method |
+|---|---|
+| US, Canada | ISNA |
+| Saudi Arabia | Umm al-Qura |
+| Egypt and much of the Arab world | Egyptian |
+| Pakistan, India, Bangladesh | Karachi |
+| UK | Moonsighting Committee |
+| Anywhere else | Muslim World League |
 
-The adhan plays at each prayer time while the TV is on. If the stick is asleep it is skipped, not
-played late.
+**Matching your mosque:** compare *Settings › Prayer times › Today* with your mosque's timetable, then
+use *Adjust Fajr*, *Adjust Dhuhr* and so on to move any prayer by a few minutes.
 
-- **Other apps:** they pause through Android audio focus (Jellyfin, Netflix, YouTube apps and most
-  others) and resume by themselves afterwards.
-- **Stopping it early:** press **Back**, **OK** or **Play/Pause**. That key stops the adhan only; it
-  doesn't reach the app underneath.
-- **Testing:** use *Settings › Adhan › Try it now*, or from the computer:
+## The adhan
+
+At each prayer time, while the TV is on, Bayt shows a banner with the prayer's icon and plays the
+adhan.
+
+- **Video pauses and resumes by itself.** Jellyfin, Netflix, YouTube apps and most others pause through
+  Android audio focus.
+- **Stop it early** with **Back**, **OK** or **Play/Pause**. The key stops only the adhan; it doesn't
+  reach the app underneath.
+- **If the stick is asleep**, that prayer's adhan is skipped, never played late.
+- **To try it:** go to *Settings › Adhan › Try it now*, or from a computer:
   ```sh
   adb shell am broadcast -n app.bayt/.Adhan -a app.bayt.ADHAN_TEST --ei prayer 2   # 0 Fajr, 2 Dhuhr, 3 Asr, 4 Maghrib, 5 Isha
   adb shell am broadcast -n app.bayt/.Adhan -a app.bayt.ADHAN_TEST --ez silent true # banner only
   ```
-- **A different adhan:** replace `res/raw/adhan.ogg` with your own recording and build from source.
+- **A different recording:** replace `res/raw/adhan.ogg` and [build from source](#build-from-source).
   Keep it short.
 
-### Quran and Adhkar in Jellyfin
+## Quran and Adhkar (optional)
 
-Bayt finds these by name, so set your libraries up like this:
+**Most people can skip this section.** The Quran row appears only if your Jellyfin server has Quran
+recordings set up as below. If it doesn't, the row stays hidden and nothing else changes. You can also
+switch the row off in *Settings › Home screen*.
 
-- **Reciters:** any Jellyfin library whose name starts with `Quran`.
-  - A *music* library gives one album artist per reciter, with a track per surah.
-  - A *shows* library gives one series per reciter (its name starting with the reciter's name), with an
-    episode per surah.
+If you'd like it, Bayt finds things by name:
 
-  When the same reciter is in both, they get one page with video and audio. Series whose names start
-  with `Adhkar` aren't treated as reciters.
-- **Adhkar:** episodes whose name contains `أذكار` or `Adhkar`, together with `الصباح`, `Sabah` or
-  `Morning` (morning) or `المساء`, `Masa` or `Evening` (evening). The one for the current time of day
-  comes first: morning from Fajr until Asr, evening after that.
+| What | How to set it up in Jellyfin |
+|---|---|
+| **Reciters (audio)** | A **Music** library whose name starts with `Quran`. One album artist per reciter, one track per surah. |
+| **Reciters (video)** | A **Shows** library whose name starts with `Quran`. One series per reciter, named starting with the reciter's name, and one episode per surah. |
+| **Adhkar** | Episodes whose names contain `أذكار` or `Adhkar`, together with `الصباح`, `Sabah` or `Morning` for the morning adhkar, or `المساء`, `Masa` or `Evening` for the evening adhkar. Put them in a series named `Adhkar - <reciter>` so they aren't counted as a reciter. |
 
-The **Library** row shows each library with its own Jellyfin cover (*Edit images* on the library). If a
-library has no cover, it shows the library's newest title instead.
+For example:
+
+```
+Quran/                          ← Music library
+  Mishary Alafasy/                (album artist tag: Mishary Alafasy)
+    001 Al-Fatiha.mp3
+    002 Al-Baqarah.mp3
+Quran Videos/                   ← Shows library
+  Mishary Alafasy/                (a series; one episode per surah)
+  Adhkar - Mishary Alafasy/       (episodes "Morning Adhkar" and "Evening Adhkar")
+```
+
+What you then get:
+
+- A reciter who is in both libraries gets one page with video and audio.
+- Recitations play in Bayt's own player and remember where you stopped, on any device.
+- The adhkar for the time of day come first: the morning adhkar from Fajr until Asr, the evening
+  adhkar after that.
+
+**Library covers:** each tile in the Library row uses that library's own cover in Jellyfin (*Edit
+images* on the library). If a library has no cover, the tile shows its newest title instead.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| **Home opens Amazon's screen again** | Run `./install.sh <IP>` again. Fire OS turns the accessibility service off after updates and force-stops. *Settings* shows at the bottom whether the service is on. |
+| **No adhan played** | Check that the TV was on (the adhan is skipped while the stick sleeps), that it's on for that prayer in *Settings › Adhan*, and that the accessibility service is on. |
+| **Times are a few minutes off from the mosque** | Use *Settings › Prayer times › Adjust …*, or try another calculation method. |
+| **Hijri date is a day out** | Use *Settings › Prayer times › Hijri date*. |
+| **Server not found** | Type its address instead. Discovery needs UDP port 7359, which Docker setups often don't publish. |
+| **No Quick Connect code on the sign-in screen** | Switch Quick Connect on in Jellyfin (*Dashboard › General*), or sign in with username and password. |
+| **The TV doesn't switch to the stick when it wakes** | Turn on *HDMI-CEC* or *One Touch Play* in the TV's own settings. |
+| **The TV's own remote doesn't control Bayt** | Some TVs don't pass their remote through to HDMI devices. Use the Fire TV remote, which can also do TV power and volume. |
 
 ## How it works on Fire TV
 
@@ -153,97 +238,91 @@ Fire OS ignores the usual "default home app" setting and always sends Home to Am
 works around this the way [FireFrame](https://github.com/dyascj/FireFrame) and
 [dumbtv](https://github.com/humblemuzzu/dumbtv) do:
 
-1. When Amazon's home appears, Bayt's accessibility service covers it at once.
-2. Amazon's launcher also announces the Home press a moment before its window, which lets Bayt react
-   even earlier.
-3. Bayt then starts its own home screen through a system alarm, so Android's usual delay after Home
-   doesn't apply.
+1. When Amazon's home screen appears, Bayt's accessibility service covers it at once.
+2. Amazon's launcher announces the Home press a moment before its window shows, so Bayt can react even
+   earlier.
+3. Bayt opens its own home screen through a system alarm, which skips Android's usual delay after Home.
 
 The service only watches which app's window is in front. It reads no screen content and doesn't log
-your keys. It looks at key presses only while the adhan banner is showing, so Back/OK can stop the
-adhan.
+your keys. It looks at key presses only while the adhan banner is showing, so that Back or OK can stop
+the adhan.
 
-A few things work around Amazon's screens:
+A few more behaviours:
 
-- **Leaving Bayt on purpose:** the *Fire TV settings* and *Amazon home* tiles, and the remote's Apps
-  button (Amazon's app list), stay open until you press Home.
-- **Waking the stick** presses Home for you. Fire OS only asks the TV to switch input (HDMI-CEC One Touch
-  Play) on Home, so this both shows Bayt and switches the TV to the stick. *HDMI-CEC* or *One Touch Play*
-  must be on in the TV's settings. Note that some TVs don't pass their own remote's buttons through to
-  HDMI devices; the Fire TV remote always works.
-- **Closing apps while asleep:** five minutes after the stick sleeps, Bayt closes the apps left open, so
-  the next session starts with free memory.
+- **Leaving Bayt on purpose.** The *Fire TV settings* and *Amazon home* tiles, and the remote's Apps
+  button, stay open until you press Home.
+- **Waking the stick** presses Home for you. Fire OS only asks the TV to switch input (HDMI-CEC One
+  Touch Play) when Home is pressed, so this both shows Bayt and switches the TV to the stick.
+- **Closing apps while asleep.** Five minutes after the stick sleeps, Bayt closes the apps left open,
+  so the next session starts with free memory.
 
-An Amazon update could change any of this. If Home ever stops opening Bayt, re-run `./install.sh`, or
-`./undo.sh` to go back to Amazon's home screen.
+An Amazon update could change any of this. If it does, `./undo.sh` always returns you to Amazon's home
+screen.
 
 ## Optional: remove Amazon's ads and tracking
 
-`debloat/` disables about 70 Amazon packages. They are disabled, never deleted, and some are protected
-and get refused. It also turns on "limit ad tracking" and turns off usage-data upload.
+`debloat/` disables about 70 Amazon packages and switches on privacy settings ("limit ad tracking",
+usage-data upload off). Packages are disabled, never deleted, and `debloat/undo.sh` turns them all back
+on.
 
-**Read `debloat/packages.txt` first and delete the lines for anything you use.** Besides ads, promos,
-shopping and telemetry, the list also turns off:
-
-- Prime Video, Amazon Music, Amazon Photos and the Silk browser
-- Screen mirroring
-- Alexa calling, multi-room audio and smart-home features
-- Amazon's forced updates
-
-It was put together for a Fire TV Stick 4K (2nd gen).
+> ⚠️ **Read `debloat/packages.txt` first and delete the lines for anything you use.** Besides ads,
+> promos, shopping and telemetry, the list also turns off:
+>
+> - Prime Video, Amazon Music, Amazon Photos and the Silk browser
+> - screen mirroring
+> - Alexa calling, multi-room audio and smart-home features
+> - Amazon's forced updates
+>
+> It was put together for a Fire TV Stick 4K (2nd gen).
 
 ```sh
-STICK_ADB=192.168.1.50:5555 debloat/apply.sh --dry-run   # shows what it would do
+STICK_ADB=192.168.1.50:5555 debloat/apply.sh --dry-run   # show what it would do
 STICK_ADB=192.168.1.50:5555 debloat/apply.sh
-STICK_ADB=192.168.1.50:5555 debloat/undo.sh              # turns everything back on
+STICK_ADB=192.168.1.50:5555 debloat/undo.sh              # turn everything back on
 ```
 
 ## Build from source
 
-Bayt is plain Java with no Gradle. Its one library is Adhan, which `build.sh` fetches from Maven
-Central and checks against a pinned hash.
+Bayt is plain Java, with no Gradle. Its one library, Adhan, is fetched by `build.sh` from Maven Central
+and checked against a pinned hash.
 
-1. Install JDK 17 and the Android SDK command-line tools, then:
-   ```sh
-   sdkmanager "platforms;android-34" "build-tools;34.0.0"
-   ```
-2. Build:
-   ```sh
-   ./build.sh                 # → out/bayt.apk (about 200 KB, most of it the adhan)
-   ./install.sh --build 192.168.1.50
-   ```
-   `JAVA_HOME` and `ANDROID_HOME` are used if set. The first build creates a signing key,
-   `bayt.keystore`. Keep it, because updates must be signed with the same key. `BAYT_KEYSTORE` points
-   at another one.
-3. Optionally, copy `.env.example` to `.env`:
-   - `STICK_ADB` is your Fire TV's address, so you don't have to type it.
-   - `JELLYFIN_URL` builds your server in as the default.
+```sh
+sdkmanager "platforms;android-34" "build-tools;34.0.0"   # once, with JDK 17 installed
+./build.sh                                              # → out/bayt.apk (about 200 KB)
+./install.sh --build 192.168.1.50                       # build and install in one go
+```
+
+- `JAVA_HOME` and `ANDROID_HOME` are used if set.
+- The first build creates a signing key, `bayt.keystore`. **Keep it**, because updates must be signed
+  with the same key. Set `BAYT_KEYSTORE` to use a different one.
+- Optionally, copy `.env.example` to `.env`:
+  - `STICK_ADB`: your Fire TV's address, so you don't have to type it.
+  - `JELLYFIN_URL`: builds your server in as the default.
 
 | File | What it does |
 |---|---|
-| `Home.java` | The home screen: top bar, rows, apps. |
-| `Settings.java`, `Form.java`, `Prefs.java` | The settings screen, its remote-friendly rows, and the stored choices. |
-| `Server.java`, `SignIn.java`, `Jf.java` | Server discovery, Quick Connect / password sign-in, and a minimal Jellyfin client. |
-| `Place.java`, `Prayer.java` | Location, and prayer times (Adhan library) and Hijri dates. |
-| `Adhan.java`, `PrayerIcon.java` | Prayer-time alarms, and the five drawn sky icons on the banner. |
-| `Guard.java` | Accessibility service: Home button, wake, adhan banner and sound. |
-| `Player.java`, `Reader.java`, `Live.java` | Quran player, reciter pages, Live TV player. |
-| `Janitor.java` | Closes apps left open while the stick sleeps. |
+| `Home.java` | The home screen: top bar, rows, apps |
+| `Settings.java`, `Form.java`, `Prefs.java` | The Settings screen, its remote-friendly rows, and the stored choices |
+| `Server.java`, `SignIn.java`, `Jf.java` | Server discovery, Quick Connect or password sign-in, and a small Jellyfin client |
+| `Place.java`, `Prayer.java` | Location, prayer times and Hijri dates |
+| `Adhan.java`, `PrayerIcon.java` | Prayer-time alarms, and the five drawn sky icons on the banner |
+| `Guard.java` | Accessibility service: Home button, wake, adhan banner and sound |
+| `Player.java`, `Reader.java`, `Live.java` | Quran player, reciter pages, Live TV player |
+| `Janitor.java` | Closes apps left open while the stick sleeps |
 
 ## Privacy
 
 Only these leave the stick:
 
-- **Your Jellyfin server:** everything shown from your library, plus playback progress so you can carry
-  on from your phone.
-- **City search:** the words you type go to [Open-Meteo's geocoder](https://open-meteo.com/en/docs/geocoding-api)
-  (place data © GeoNames, CC BY 4.0).
-- **"Use my internet connection's location"**, only if you choose it: one request to
-  [ipapi.co](https://ipapi.co).
+| What | Where it goes | When |
+|---|---|---|
+| Your library and playback progress | **Your own Jellyfin server** | Whenever you use it |
+| The words of a city search | [Open-Meteo's geocoder](https://open-meteo.com/en/docs/geocoding-api) (place data © GeoNames, CC BY 4.0) | When you search for a location |
+| One location lookup | [ipapi.co](https://ipapi.co) | Only if you choose "Use my internet connection's location" |
 
 There are no analytics, no ads and no other servers.
 
-## Credits
+## Credits and licence
 
 - **Adhan recording:** the opening takbirs from *Beautiful Adhan* on the Ilm YouTube channel, trimmed
   to 12 seconds. It is not covered by the MIT licence. If you are the rights holder and want it
@@ -253,6 +332,4 @@ There are no analytics, no ads and no other servers.
   [dumbtv](https://github.com/humblemuzzu/dumbtv) (both MIT).
 - Not affiliated with Amazon or Jellyfin. Fire TV is a trademark of Amazon.
 
-## Licence
-
-MIT, see [LICENSE](LICENSE), except the adhan recording (see Credits).
+Bayt is released under the [MIT licence](LICENSE), except for the adhan recording.
