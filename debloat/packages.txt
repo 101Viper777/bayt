@@ -1,0 +1,102 @@
+# Packages disabled by apply.sh (pm disable-user: never deleted; undo.sh turns them back on).
+# Built 2026-12-06 from FireFrame debloat.txt (e38aeb3) and dumbtv data/fireos (c958e1b),
+# filtered to what is installed on a Fire TV Stick 4K (2nd gen, AFTKM, Fire OS 8.1.8.6). Other models
+# have other packages: apply.sh skips any that are absent.
+# Format: package  # group: what it is
+
+# ads, promos, shopping
+com.amazon.kso.blackbird                 # ads: ads service
+com.amazon.ftvads.deeplinking            # ads: opens ads when clicked (protected on some builds)
+com.amazon.hybridadidservice             # ads: advertising ID
+com.amazon.privacypassservice            # ads: ad-token service
+com.amazon.media.recommendations         # ads: sponsored rows on Amazon's home
+com.amazon.sneakpeek                     # ads: autoplaying previews
+com.amazon.shoptv.client                 # ads: shopping on TV
+com.amazon.shoptv.firetv.client          # ads: Amazon Live Shopping
+com.amazon.tigris                        # ads: Subscription Central upsells
+com.amazon.tv.easyupgrade                # ads: "upgrade your device" promos
+com.amazon.systemnotices                 # ads: Amazon promo notices
+com.amazon.tv.website_launcher           # ads: promo web pages
+com.amazon.minitv.android.app            # ads: Amazon miniTV
+
+# tracking and telemetry
+com.amazon.tv.acr                        # tracking: fingerprints what is on screen
+com.amazon.hedwig                        # tracking: watch time and engagement
+com.amazon.device.crashmanager           # telemetry: crash reports (protected on some builds)
+com.amazon.dp.logger                     # telemetry: device logging
+com.amazon.logan                         # telemetry: log upload
+com.amazon.device.logmanager             # telemetry: log manager
+com.amazon.wirelessmetrics.service       # telemetry: Wi-Fi metrics
+com.amazon.perfc                         # telemetry: performance data
+com.amazon.neo.minerva.logcat            # telemetry: log collection
+com.amazon.ceviche                       # telemetry: analytics pipeline
+com.amazon.connectivitydiag              # telemetry: connectivity diagnostics
+com.amazon.tv.developer.dataservice      # telemetry: personalization sync
+com.amazon.wifilocker                    # telemetry: saves Wi-Fi passwords to Amazon
+com.amazon.adep                          # telemetry: event analyzers (protected on 8.1.8.6)
+com.amazon.diode                         # telemetry: analysis with location access (protected)
+com.amazon.device.metrics                # telemetry: metrics receiver (protected)
+com.fireos.usagestats.proxy              # telemetry: usage statistics proxy (protected)
+com.fireos.arcus.proxy                   # telemetry: remote configuration proxy (protected)
+com.amazon.ale                           # experiments
+com.amazon.device_remote_config_sync_service  # experiments: remote config
+com.android.traceur                      # system tracing tool
+
+# extras and stubs
+com.amazon.d3                            # extras: store demo mode
+com.amazon.gamehub                       # extras: game hub
+com.amazon.spiderpork                    # extras: Luna cloud gaming stub
+com.amazon.tahoe                         # extras: Amazon Kids profiles
+com.amazon.tmm.tutorial                  # extras: tutorials
+com.amazon.tv.releasenotes               # extras: release notes
+com.amazon.tv.csapp                      # extras: help videos (protected on some builds)
+com.amazon.ods.kindleconnect             # extras: Mayday screen sharing
+com.amazon.dummy.alarmclock              # stub
+com.amazon.dummy.calendar                # stub
+com.amazon.dummy.contacts                # stub
+com.amazon.dummy.gallery                 # stub
+com.amazon.dummy.music                   # stub
+com.amazon.dummy.settings                # stub
+
+# Alexa (voice button stops working; com.amazon.vizzini deliberately kept, see below)
+com.amazon.aca                           # alexa: owns the microphone
+com.amazon.alexa.datastore.app           # alexa
+com.amazon.alexadirectivebrokerservice   # alexa
+com.amazon.alexamediaplayer.runtime.ftv  # alexa
+com.amazon.alexa.externalmediaplayer.fireos  # alexa
+com.amazon.tv.alexaalerts                # alexa
+com.amazon.tv.alexanotifications         # alexa
+com.amazon.firetv.androidskillconnectioncapability  # alexa
+com.amazon.audiohome                     # alexa: multi-room audio
+com.amazon.whad                          # alexa: whole home audio
+com.amazon.whasettings                   # alexa: whole home audio settings
+com.amazon.rtcsessioncontroller          # alexa: calling
+com.amazon.smarthomemapviewapp           # alexa: smart home dashboard
+com.amazon.spotify.mediabrowserservice   # alexa: Spotify bridge (Spotify app unaffected)
+com.amazon.aria                          # alexa: visual cards, surveys
+
+# Amazon apps
+com.amazon.firebat                       # app: Prime Video (biggest Amazon app in memory)
+com.amazon.bueller.music                 # app: Amazon Music
+com.amazon.bueller.photos                # app: Amazon Photos
+com.amazon.cloud9                        # app: Silk browser
+com.amazon.tv.livetv                     # app: Amazon Live TV guide (wakes channel apps)
+com.amazon.tv.ftvambient                 # app: Ambient TV (fetches Amazon content when idle)
+
+# casting built into Fire OS (AirCast and the mirroring app you installed are unaffected)
+com.amazon.cast.sink                     # casting: Display Mirroring (Miracast)
+com.amazon.awvflingreceiver              # casting: Amazon fling receiver
+
+# updates (the updater itself is protected; only the forced-update nag can be disabled)
+com.amazon.tv.forcedotaupdater.v2        # updates: forced updates
+com.amazon.device.software.ota           # updates (protected)
+com.amazon.device.software.ota.override  # updates (protected)
+
+# NOT disabled on purpose:
+#   com.amazon.tv.launcher, com.amazon.firehomestarter  Home button and boot depend on them; Fire OS refuses anyway
+#   com.amazon.vizzini         disabling it draws an undismissable "Unable to detect your remote" window
+#   com.amazon.storm.lightning.tutorial  holds the PIN screen the Fire TV phone app needs to pair
+#   com.amazon.device.messaging  disabling it hung a Fire TV at the boot animation
+#   com.amazon.venezia         Appstore: sideloaded/store apps check their licence through it
+#   com.amazon.ftv.screensaver kept until our launcher ships its own screensaver (avoids a still image on the TV)
+#   remote, Bluetooth, input, CEC, settings, webview, setup (oobe) packages

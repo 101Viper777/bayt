@@ -1,0 +1,10 @@
+# machine-local: stick address, signing key, build output
+.env
+*.keystore
+*.jks
+out/
+libs/
+bayt.apk
+.alarm-before
+debloat/settings-before.txt
+debloat/*.log
