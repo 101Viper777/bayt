@@ -414,6 +414,10 @@ public class Home extends Activity {
         firstCard = null;
         boolean morning = Prayer.morning(Prayer.now());
 
+        // Apps come first, including the initial remote focus.
+        addApps();
+        firstCard = firstFocusable(rows);
+
         // Quran: the two Adhkar videos first (this time of day first), then the reciters.
         List<JSONObject> now = morning ? d.morning : d.evening, later = morning ? d.evening : d.morning;
         if (!d.readers.isEmpty() || !now.isEmpty() || !later.isEmpty()) {
@@ -471,9 +475,6 @@ public class Home extends Activity {
             }
             add(r[0]);
         }
-        // 8. Apps.
-        addApps();
-        if (firstCard == null) firstCard = firstFocusable(rows); // when the Quran row is off or empty
 
         if (d.error != null) {
             showHero(new Hero("CAN'T REACH JELLYFIN", "The server didn't answer", null,
