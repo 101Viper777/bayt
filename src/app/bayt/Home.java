@@ -460,19 +460,25 @@ public class Home extends Activity {
         // 6. Recently added, 7. Something new.
         addItems("Recently added", "أضيف حديثاً", d.latest, false);
         addItems("Something new tonight", "اكتشف", d.discover, false);
-        // Live TV, near the end.
-        if (d.channels.length() > 0) {
+        // Live TV, near the end: Jellyfin's channels and, if switched on, the ones that broadcast on
+        // YouTube, each placed before the channel it names (or at the end if that isn't there).
+        List<YouTube.Channel> youTube = new ArrayList<>();
+        if (Prefs.on(Prefs.ROW_LIVE) && Prefs.on(Prefs.LIVE_YOUTUBE)) youTube.addAll(Arrays.asList(YouTube.CHANNELS));
+        if (d.channels.length() > 0 || !youTube.isEmpty()) {
             ViewGroup[] r = Ui.row(this, "Live TV", "البث المباشر");
             final JSONArray chans = d.channels;
             for (int i = 0; i < chans.length(); i++) {
                 final int at = i;
                 JSONObject ch = chans.optJSONObject(i);
+                for (YouTube.Channel y : YouTube.CHANNELS)
+                    if (ch.optString("Name").startsWith(y.before) && youTube.remove(y)) Ui.add(r[1], youTubeCard(y));
                 JSONObject prog = ch.optJSONObject("CurrentProgram");
                 String now2 = prog != null ? prog.optString("Name", null) : null;
                 Hero h = new Hero("Live TV", ch.optString("Name"), now2 != null ? "Now: " + now2 : "Live", null, null);
                 Ui.add(r[1], Ui.wide(this, 168, 95, Jf.image(ch.optString("Id"), "Primary", Jf.tag(ch, "Primary"), 340),
                         ch.optString("Name"), now2, 0, () -> hero(h), () -> Live.play(this, chans, at)));
             }
+            for (YouTube.Channel y : youTube) Ui.add(r[1], youTubeCard(y));
             add(r[0]);
         }
 
@@ -591,6 +597,32 @@ public class Home extends Activity {
         } catch (Exception e) {
             showHero(new Hero("JELLYFIN", "The Jellyfin app is not installed", null, null, null));
         }
+    }
+
+    private View youTubeCard(YouTube.Channel ch) {
+        Hero h = new Hero("Live TV", ch.name + "  ·  " + ch.arabic, "Live on YouTube", null, null);
+        return Ui.wide(this, 168, 95, Img.RES + ch.picture, ch.name, null, 0, () -> hero(h), () -> openYouTube(ch, h));
+    }
+
+    private boolean openingYouTube;
+
+    private void openYouTube(YouTube.Channel ch, Hero h) {
+        if (openingYouTube) return;
+        openingYouTube = true;
+        showHero(new Hero("Live TV", h.title, "Opening…", null, null));
+        new Thread(() -> {
+            android.net.Uri what = YouTube.live(ch);
+            main.post(() -> {
+                openingYouTube = false;
+                if (!inFront) return; // Home, Apps or another tile was pressed meanwhile
+                try {
+                    YouTube.open(this, what);
+                    showHero(h);
+                } catch (Exception e) {
+                    showHero(new Hero("Live TV", "The SmartTube app is not installed", null, null, null));
+                }
+            });
+        }, "Bayt youtube").start();
     }
 
     private void openInJellyfin(String itemId) {

@@ -22,6 +22,7 @@ final class Prefs {
     static final String ROW_PRAYERS = "row_prayers", ROW_QURAN = "row_quran", ROW_LIBRARY = "row_library",
             ROW_RESUME = "row_resume", ROW_NEXT_UP = "row_next_up", ROW_LATEST = "row_latest",
             ROW_DISCOVER = "row_discover", ROW_LIVE = "row_live";
+    static final String LIVE_YOUTUBE = "live_youtube"; // off unless chosen: it contacts YouTube
     // Fire TV behaviour
     static final String HOME_BUTTON = "home_button", WAKE_HOME = "wake_home", JANITOR = "janitor";
 
@@ -32,7 +33,8 @@ final class Prefs {
     }
 
     static boolean on(String key) {
-        return p.getBoolean(key, !CLOCK_24.equals(key) && !SKIP_JELLYFIN.equals(key) && !ASKED_PLACE.equals(key));
+        return p.getBoolean(key, !CLOCK_24.equals(key) && !SKIP_JELLYFIN.equals(key) && !ASKED_PLACE.equals(key)
+                && !LIVE_YOUTUBE.equals(key));
     }
 
     static void set(String key, boolean v) { p.edit().putBoolean(key, v).apply(); }

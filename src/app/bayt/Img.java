@@ -21,11 +21,15 @@ final class Img {
     private static final ExecutorService pool = Executors.newFixedThreadPool(3);
     private static final Handler main = new Handler(Looper.getMainLooper());
 
+    /** Prefix for a picture bundled in the app: RES + R.drawable.x. */
+    static final String RES = "res:";
+
     interface Done { void bitmap(Bitmap b); }
 
     static void into(final ImageView v, final String url, final boolean opaque) {
         v.setTag(url);
         if (url == null) { v.setImageDrawable(null); return; }
+        if (url.startsWith(RES)) { v.setImageResource(Integer.parseInt(url.substring(RES.length()))); return; }
         Bitmap hit = cache.get(url);
         if (hit != null) { v.setImageBitmap(hit); v.setAlpha(1f); return; }
         v.setImageDrawable(null);
