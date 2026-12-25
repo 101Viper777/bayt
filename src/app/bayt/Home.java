@@ -475,8 +475,9 @@ public class Home extends Activity {
                 JSONObject prog = ch.optJSONObject("CurrentProgram");
                 String now2 = prog != null ? prog.optString("Name", null) : null;
                 Hero h = new Hero("Live TV", ch.optString("Name"), now2 != null ? "Now: " + now2 : "Live", null, null);
-                Ui.add(r[1], Ui.wide(this, 168, 95, Jf.image(ch.optString("Id"), "Primary", Jf.tag(ch, "Primary"), 340),
-                        ch.optString("Name"), now2, 0, () -> hero(h), () -> Live.play(this, chans, at)));
+                String logo = Jf.tag(ch, "Primary");
+                Ui.add(r[1], Ui.channel(this, logo != null ? Jf.image(ch.optString("Id"), "Primary", logo, 480) : null,
+                        ch.optString("Name"), () -> hero(h), () -> Live.play(this, chans, at)));
             }
             for (YouTube.Channel y : youTube) Ui.add(r[1], youTubeCard(y));
             add(r[0]);
@@ -601,7 +602,7 @@ public class Home extends Activity {
 
     private View youTubeCard(YouTube.Channel ch) {
         Hero h = new Hero("Live TV", ch.name + "  ·  " + ch.arabic, "On YouTube", null, null);
-        return Ui.wide(this, 168, 95, Img.RES + ch.picture, ch.name, null, 0, () -> hero(h), () -> openYouTube(ch, h));
+        return Ui.channel(this, Img.RES + ch.picture, ch.name, () -> hero(h), () -> openYouTube(ch, h));
     }
 
     private boolean openingYouTube;

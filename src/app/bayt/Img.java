@@ -71,6 +71,46 @@ final class Img {
         }
     }
 
+    interface Logo { void logo(Bitmap b, boolean onLight); }
+
+    private static final java.util.Map<String, Boolean> light = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** A channel logo without its transparent border, and whether it reads better on a light plate. */
+    static void logo(final String url, final Logo done) {
+        final String key = "logo:" + url;
+        Bitmap hit = cache.get(key);
+        if (hit != null) { done.logo(hit, Boolean.TRUE.equals(light.get(key))); return; }
+        pool.execute(() -> {
+            Bitmap raw = fetch(url, false);
+            final Bitmap b = raw == null ? null : trimmed(raw, key);
+            if (b != null) cache.put(key, b);
+            main.post(() -> done.logo(b, Boolean.TRUE.equals(light.get(key))));
+        });
+    }
+
+    private static Bitmap trimmed(Bitmap b, String key) {
+        int w = b.getWidth(), h = b.getHeight(), l = w, t = h, r = -1, m = -1, seen = 0, lostOnDark = 0, lostOnLight = 0;
+        int[] px = new int[w * h];
+        b.getPixels(px, 0, w, 0, 0, w, h);
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+            int p = px[y * w + x];
+            if (p >>> 24 < 40) continue;
+            l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); m = Math.max(m, y);
+            if (p >>> 24 < 200) continue;
+            seen++;
+            if (contrast(p, Ui.PANEL) < 2.2) lostOnDark++;
+            if (contrast(p, Ui.PLATE) < 1.9) lostOnLight++;
+        }
+        if (r < 0) return null;
+        light.put(key, lostOnDark > seen * 0.1 && lostOnLight < seen * 0.1);
+        return Bitmap.createBitmap(b, l, t, r - l + 1, m - t + 1);
+    }
+
+    private static double contrast(int a, int b) {
+        double x = android.graphics.Color.luminance(a) + 0.05, y = android.graphics.Color.luminance(b) + 0.05;
+        return x > y ? x / y : y / x;
+    }
+
     static void trim() {
         cache.trimToSize(4 * 1024 * 1024);
     }

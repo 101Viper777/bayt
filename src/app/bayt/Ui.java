@@ -20,7 +20,7 @@ import android.widget.TextView;
 /** Colours, sizes and the card views shared by every screen. */
 final class Ui {
     static final int BG = 0xFF0A111C, PANEL = 0xFF132036, GOLD = 0xFFD9B25F, TEXT = 0xFFF4EFE4,
-            DIM = 0xB3F4EFE4, FAINT = 0x66F4EFE4;
+            DIM = 0xB3F4EFE4, FAINT = 0x66F4EFE4, PLATE = 0xFFF1ECE1;
     static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
     static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     static final Typeface BOLD = Typeface.create("sans-serif", Typeface.BOLD);
@@ -163,6 +163,46 @@ final class Ui {
         card.setFocusable(true);
         card.setOnFocusChangeListener(new Lift(face, ring).listener(onFocus));
         card.setOnClickListener(v -> { if (onClick != null) onClick.run(); });
+        return card;
+    }
+
+    /**
+     * A TV channel: its whole logo, centred with room around it. A bundled picture (Img.RES) is made for
+     * the card and fills it. The name is written only when there is no logo.
+     */
+    static FrameLayout channel(Context c, String image, String name, Runnable onFocus, Runnable onClick) {
+        FrameLayout card = new FrameLayout(c);
+        FrameLayout face = new FrameLayout(c);
+        float r = dp(c, 10);
+        face.setBackground(round(PANEL, r));
+        clip(face, r, false);
+        ImageView img = new ImageView(c);
+        face.addView(img, new FrameLayout.LayoutParams(-1, -1));
+        TextView label = line(c, 15, TEXT, MEDIUM);
+        label.setText(name);
+        label.setGravity(Gravity.CENTER);
+        label.setPadding(dp(c, 10), 0, dp(c, 10), 0);
+        if (image != null && image.startsWith(Img.RES)) {
+            img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            Img.into(img, image, true);
+        } else if (image == null) {
+            face.addView(label, new FrameLayout.LayoutParams(-1, -1));
+        } else {
+            img.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            img.setPadding(dp(c, 24), dp(c, 17), dp(c, 24), dp(c, 17));
+            Img.logo(image, (b, onLight) -> {
+                if (b == null) { face.addView(label, new FrameLayout.LayoutParams(-1, -1)); return; }
+                if (onLight) face.setBackground(round(PLATE, r));
+                img.setImageBitmap(b);
+            });
+        }
+        card.addView(face, new FrameLayout.LayoutParams(dp(c, 168), dp(c, 95)));
+        View ring = ring(c, r, false);
+        card.addView(ring, new FrameLayout.LayoutParams(dp(c, 168), dp(c, 95)));
+        card.setContentDescription(name);
+        card.setFocusable(true);
+        card.setOnFocusChangeListener(new Lift(face, ring).listener(onFocus));
+        card.setOnClickListener(v -> onClick.run());
         return card;
     }
 
