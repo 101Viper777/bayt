@@ -2,6 +2,8 @@ package app.bayt;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
@@ -20,6 +22,8 @@ import java.util.function.Supplier;
 
 /** Remote-friendly form pieces for the Settings, server and location screens. */
 final class Form {
+    private static final int HINT = 0x99F4EFE4;
+
     /** A full screen with a title, a line under it, and a scrolling column; returns the column. */
     static LinearLayout screen(Activity a, String title, String sub) {
         Context c = a;
@@ -67,11 +71,16 @@ final class Form {
 
     private static StateListDrawable focusBg(Context c) {
         StateListDrawable bg = new StateListDrawable();
-        GradientDrawable on = Ui.round(0xFF1F3152, Ui.dp(c, 12));
-        on.setStroke(Ui.dp(c, 2), Ui.GOLD);
-        bg.addState(new int[] {android.R.attr.state_focused}, on);
+        bg.addState(new int[] {android.R.attr.state_focused}, focused(c));
         bg.addState(new int[] {}, Ui.round(0x59132036, Ui.dp(c, 12)));
         return bg;
+    }
+
+    /** The look of whatever the remote is on. */
+    static GradientDrawable focused(Context c) {
+        GradientDrawable on = Ui.round(0xFF1F3152, Ui.dp(c, 12));
+        on.setStroke(Ui.dp(c, 2), Ui.GOLD);
+        return on;
     }
 
     /** What a row does when OK, Left or Right is pressed: step is -1 (Left), 0 (OK) or +1 (Right). */
@@ -79,7 +88,8 @@ final class Form {
 
     /**
      * One setting: label (and an optional hint under it) on the left, its current value on the right.
-     * OK runs the action; for choices and numbers Left/Right step back and forward too.
+     * OK runs the action. A number (leftRight) is changed in place: OK starts, Left/Right step, and OK,
+     * Back or moving away finishes.
      */
     static View row(LinearLayout col, String label, String hint, Supplier<String> value, Step step, boolean leftRight) {
         Context c = col.getContext();
@@ -95,7 +105,7 @@ final class Form {
         l.setText(label);
         words.addView(l);
         if (hint != null) {
-            TextView h = Ui.text(c, 12, Ui.FAINT, Typeface.DEFAULT);
+            TextView h = Ui.text(c, 12, HINT, Typeface.DEFAULT);
             h.setText(hint);
             h.setPadding(0, Ui.dp(c, 4), 0, 0);
             words.addView(h);
@@ -106,16 +116,26 @@ final class Form {
         v.setPadding(Ui.dp(c, 16), 0, 0, 0);
         v.setMaxWidth(Ui.dp(c, 340));
         r.addView(v);
+        final boolean[] editing = new boolean[1];
         final Runnable refresh = () -> {
             String s = value != null ? value.get() : null;
             boolean f = r.isFocused();
-            v.setText(s == null ? (f ? "›" : "") : leftRight && f ? "‹  " + s + "  ›" : s);
+            v.setText(s == null ? (f ? "›" : "") : editing[0] ? "‹  " + s + "  ›" : s);
         };
         refresh.run();
-        r.setOnFocusChangeListener((x, has) -> refresh.run());
-        r.setOnClickListener(x -> { step.step(0); refresh.run(); });
+        r.setOnFocusChangeListener((x, has) -> { if (!has) editing[0] = false; refresh.run(); });
+        r.setOnClickListener(x -> {
+            if (leftRight) editing[0] = !editing[0];
+            else step.step(0);
+            refresh.run();
+        });
         if (leftRight) {
             r.setOnKeyListener((x, code, e) -> {
+                if (!editing[0]) return false;
+                if (code == KeyEvent.KEYCODE_BACK) {
+                    if (e.getAction() == KeyEvent.ACTION_UP) { editing[0] = false; refresh.run(); }
+                    return true;
+                }
                 if (code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
                 if (e.getAction() == KeyEvent.ACTION_DOWN) { step.step(code == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1); refresh.run(); }
                 return true;
@@ -128,24 +148,58 @@ final class Form {
         return r;
     }
 
-    /** On/off switch. */
+    /** On/off, stored under a key. */
     static View toggle(LinearLayout col, String label, String hint, String key, Runnable after) {
-        return row(col, label, hint, () -> Prefs.on(key) ? "On" : "Off", d -> {
-            Prefs.set(key, d == 0 ? !Prefs.on(key) : d > 0);
+        return toggle(col, label, hint, () -> Prefs.on(key), on -> {
+            Prefs.set(key, on);
             if (after != null) after.run();
-        }, false);
+        });
     }
 
-    /** A choice from a list of {key, label}: OK and Right go forward, Left goes back. */
-    static View choice(LinearLayout col, String label, String hint, String key, String[][] options, Runnable after) {
-        return row(col, label, hint, () -> Prayer.label(options, Prefs.str(key, options[0][0])), d -> {
-            String cur = Prefs.str(key, options[0][0]);
-            int i = 0;
-            for (int k = 0; k < options.length; k++) if (options[k][0].equals(cur)) i = k;
-            i = (i + (d < 0 ? -1 : 1) + options.length) % options.length;
-            Prefs.set(key, options[i][0]);
-            if (after != null) after.run();
-        }, true);
+    interface Set { void set(boolean on); }
+
+    /** On/off, drawn as a switch; OK flips it. */
+    static View toggle(LinearLayout col, String label, String hint, Supplier<Boolean> get, Set set) {
+        LinearLayout r = (LinearLayout) row(col, label, hint, null, d -> set.set(!get.get()), false);
+        Context c = col.getContext();
+        r.removeViewAt(1);
+        final Switch s = new Switch(c);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(c, 44), Ui.dp(c, 24));
+        lp.leftMargin = Ui.dp(c, 16);
+        r.addView(s, lp);
+        final Runnable refresh = () -> {
+            s.on = get.get();
+            s.invalidate();
+            r.setContentDescription(label + ", " + (s.on ? "on" : "off"));
+        };
+        refresh.run();
+        r.setOnFocusChangeListener(null);
+        r.setOnClickListener(x -> { set.set(!get.get()); refresh.run(); });
+        r.setTag(refresh);
+        return r;
+    }
+
+    private static final class Switch extends View {
+        boolean on;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        Switch(Context c) { super(c); }
+        @Override protected void onDraw(Canvas g) {
+            float w = getWidth(), h = getHeight(), r = h / 2;
+            p.setColor(on ? Ui.GOLD : 0x40F4EFE4);
+            g.drawRoundRect(0, 0, w, h, r, r, p);
+            p.setColor(on ? 0xFF0A111C : 0xFFF4EFE4);
+            g.drawCircle(on ? w - r : r, r, r - Ui.dp(getContext(), 3), p);
+        }
+    }
+
+    /** Something to read, not to change: the remote passes over it. */
+    static View info(LinearLayout col, String label, String hint, Supplier<String> value) {
+        View r = row(col, label, hint, value, d -> {}, false);
+        r.setOnClickListener(null);
+        r.setClickable(false);
+        r.setFocusable(false);
+        r.setBackground(null);
+        return r;
     }
 
     /** A plain action, such as opening another screen. */

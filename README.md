@@ -148,12 +148,17 @@ sign-in.
 ## Settings
 
 Open Settings with the **☰ Menu** button on the home screen, or the **Bayt settings** tile in the Apps
-row. On a row, **Left/Right** change a choice and **OK** switches it.
+row. The menu on the left lists the sections; the one you're on shows on the right.
+
+- **Right** or **OK** goes into a section. **Left** or **Back** returns to the menu.
+- **OK** changes a setting: it flips a switch, or lists the choices to pick from.
+- For minutes and days, press **OK**, change the number with **Left/Right**, then press **OK** again.
 
 | Section | What you can change |
 |---|---|
 | **Jellyfin** | Server address, account |
-| **Prayer times** | Location, calculation method, Asr (standard or Hanafi), rule for far north/south, ± minutes per prayer, ± days for the Hijri date, 24-hour clock. A *Today* line shows the result as you go. |
+| **Prayer times** | Location, calculation method, Asr (standard or Hanafi), rule for far north/south, 24-hour clock. A *Today* line shows the result. |
+| **Fine-tune times** | ± minutes per prayer, ± days for the Hijri date |
 | **Adhan** | On/off, short adhan or silent banner, on/off for each of the five prayers, *Try it now* |
 | **Home screen** | Show or hide each row: prayer times bar, Quran and Adhkar, Library, Continue watching, Next up, Recently added, Something new tonight, Live TV. *YouTube channels* (off at first) adds Al Mashhad and Dot TV to Live TV and needs the [SmartTube](https://github.com/yuliskov/SmartTube) app. |
 | **Fire TV** | Home button opens Bayt, waking the stick opens Bayt, close apps while asleep, and shortcuts to Fire TV settings and Amazon's home screen |
@@ -189,7 +194,7 @@ unless you have already chosen one yourself.
 | Anywhere else | Muslim World League |
 
 **Matching your mosque:** compare *Settings › Prayer times › Today* with your mosque's timetable, then
-use *Adjust Fajr*, *Adjust Dhuhr* and so on to move any prayer by a few minutes.
+use *Settings › Fine-tune times* to move any prayer by a few minutes.
 
 ## The adhan
 
@@ -249,10 +254,10 @@ images* on the library). If a library has no cover, the tile shows its newest ti
 
 | Problem | Fix |
 |---|---|
-| **Home opens Amazon's screen again** | Run `./install.sh <IP>` again. Fire OS turns the accessibility service off after updates and force-stops. *Settings* shows at the bottom whether the service is on. |
+| **Home opens Amazon's screen again** | Run `./install.sh <IP>` again. Fire OS turns the accessibility service off after updates and force-stops. *Settings › Fire TV* shows at the bottom whether the service is on. |
 | **No adhan played** | Check that the TV was on (the adhan is skipped while the stick sleeps), that it's on for that prayer in *Settings › Adhan*, and that the accessibility service is on. |
-| **Times are a few minutes off from the mosque** | Use *Settings › Prayer times › Adjust …*, or try another calculation method. |
-| **Hijri date is a day out** | Use *Settings › Prayer times › Hijri date*. |
+| **Times are a few minutes off from the mosque** | Use *Settings › Fine-tune times*, or try another calculation method. |
+| **Hijri date is a day out** | Use *Settings › Fine-tune times › Hijri date*. |
 | **Server not found** | Type its address instead. Discovery needs UDP port 7359, which Docker setups often don't publish. |
 | **No Quick Connect code on the sign-in screen** | Switch Quick Connect on in Jellyfin (*Dashboard › General*), or sign in with username and password. |
 | **The TV doesn't switch to the stick when it wakes** | Turn on *HDMI-CEC* or *One Touch Play* in the TV's own settings. |
