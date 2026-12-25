@@ -31,6 +31,7 @@ final class YouTube {
 
     static final Channel[] CHANNELS = {
             new Channel("UCWnBTuzUUDpKhJPGuDQMynA", "Al Mashhad", "المشهد", "Al Jazeera", R.drawable.almashhad),
+            new Channel("UCVDitcpfwVXM11opZ4SnqNA", "Dot TV", "دوت تي في", "Al Jadeed", R.drawable.dottv),
     };
 
     private static final Pattern VIDEO =

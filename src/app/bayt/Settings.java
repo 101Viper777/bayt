@@ -90,7 +90,7 @@ public class Settings extends Activity {
         Form.toggle(col, "Recently added", null, Prefs.ROW_LATEST, null);
         Form.toggle(col, "Something new tonight", "A few unwatched picks at random.", Prefs.ROW_DISCOVER, null);
         Form.toggle(col, "Live TV", null, Prefs.ROW_LIVE, null);
-        Form.toggle(col, "    YouTube channels", "Adds Al Mashhad (Arabic news) to Live TV. Plays in the SmartTube app.",
+        Form.toggle(col, "    YouTube channels", "Adds Al Mashhad (Arabic news) and Dot TV (Lebanon) to Live TV. Plays in the SmartTube app.",
                 Prefs.LIVE_YOUTUBE, null);
 
         Form.header(col, "Fire TV");

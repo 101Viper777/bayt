@@ -59,7 +59,7 @@ Hijri date can be changed or turned off from the remote. Everything can be undon
 | 🕌 **Prayer times** | The five prayers across the top, with the next one highlighted and a countdown. Worked out on the stick for your location, using your mosque's method. Adjustable to the minute. |
 | 🔔 **Adhan banner** | At each prayer time a banner slides over whatever is playing and video pauses. A 12-second adhan (the opening takbirs) plays, then the video carries on. It can be set per prayer, or to banner only. |
 | 📅 **Dates** | Gregorian and Hijri dates, and a 12- or 24-hour clock. |
-| 🎬 **Jellyfin** | Your libraries, Continue watching, Next up, Recently added, and a few unwatched picks. Live TV plays straight away in Bayt. Al Mashhad (Arabic news) can be added from YouTube; it plays in SmartTube. |
+| 🎬 **Jellyfin** | Your libraries, Continue watching, Next up, Recently added, and a few unwatched picks. Live TV plays straight away in Bayt. Al Mashhad (Arabic news) and Dot TV (Lebanon) can be added from YouTube; they play in SmartTube. |
 | 📖 **Quran and Adhkar** | *Optional, needs your own recordings in Jellyfin.* Reciters, plus the morning or evening adhkar depending on the time of day. |
 | 📱 **Apps** | Every installed app, and Fire TV settings, one row away. |
 | 🏠 **Home button** | Home opens Bayt instead of Amazon's screen. Waking the stick lands on Bayt and switches the TV to it. |
@@ -155,7 +155,7 @@ row. On a row, **Left/Right** change a choice and **OK** switches it.
 | **Jellyfin** | Server address, account |
 | **Prayer times** | Location, calculation method, Asr (standard or Hanafi), rule for far north/south, ± minutes per prayer, ± days for the Hijri date, 24-hour clock. A *Today* line shows the result as you go. |
 | **Adhan** | On/off, short adhan or silent banner, on/off for each of the five prayers, *Try it now* |
-| **Home screen** | Show or hide each row: prayer times bar, Quran and Adhkar, Library, Continue watching, Next up, Recently added, Something new tonight, Live TV. *YouTube channels* (off at first) adds Al Mashhad to Live TV and needs the [SmartTube](https://github.com/yuliskov/SmartTube) app. |
+| **Home screen** | Show or hide each row: prayer times bar, Quran and Adhkar, Library, Continue watching, Next up, Recently added, Something new tonight, Live TV. *YouTube channels* (off at first) adds Al Mashhad and Dot TV to Live TV and needs the [SmartTube](https://github.com/yuliskov/SmartTube) app. |
 | **Fire TV** | Home button opens Bayt, waking the stick opens Bayt, close apps while asleep, and shortcuts to Fire TV settings and Amazon's home screen |
 
 ## Prayer times

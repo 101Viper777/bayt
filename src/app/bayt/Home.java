@@ -600,7 +600,7 @@ public class Home extends Activity {
     }
 
     private View youTubeCard(YouTube.Channel ch) {
-        Hero h = new Hero("Live TV", ch.name + "  ·  " + ch.arabic, "Live on YouTube", null, null);
+        Hero h = new Hero("Live TV", ch.name + "  ·  " + ch.arabic, "On YouTube", null, null);
         return Ui.wide(this, 168, 95, Img.RES + ch.picture, ch.name, null, 0, () -> hero(h), () -> openYouTube(ch, h));
     }
 
