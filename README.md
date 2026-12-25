@@ -367,7 +367,7 @@ and checked against a pinned hash.
 
 ```sh
 sdkmanager "platforms;android-34" "build-tools;34.0.0"   # once, with JDK 17 installed
-./build.sh                                              # → out/bayt.apk (about 200 KB)
+./build.sh                                              # → out/bayt.apk (about 240 KB)
 ./install.sh --build 192.168.1.50                       # build and install in one go
 ```
 
